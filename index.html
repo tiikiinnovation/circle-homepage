@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>地域イノベーションサークル</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:"Noto Sans JP","Yu Gothic","Hiragino Sans",sans-serif;
+  background:#2F5D3A;
+  color:#F5F5F2;
+  line-height:1.8;
+}
+
+/* ========================= */
+/*   ガラス風＋縮むナビ       */
+/* ========================= */
+
+nav{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:1000;
+
+  background:rgba(255,255,255,0.08); /* 半透明ガラス */
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+
+  padding:18px 0; /* ←スクロール前はゆったり */
+  transition:padding 0.3s ease, background 0.3s ease;
+  border-bottom:1px solid rgba(255,255,255,0.15);
+}
+
+/* スクロールしたら縮む */
+nav.scrolled{
+  padding:8px 0; /* ←キュッと小さくなる */
+  background:rgba(255,255,255,0.12); /* 少し濃くなる */
+}
+
+nav ul{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  list-style:none;
+}
+
+/* 下線アニメーション */
+nav ul li a{
+  color:#F5F5F2;
+  text-decoration:none;
+  font-size:1rem;
+  font-weight:600;
+  letter-spacing:1px;
+  position:relative;
+  padding-bottom:4px;
+}
+
+nav ul li a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:0%;
+  height:2px;
+  background:#F5F5F2;
+  transition:width 0.3s ease;
+}
+
+nav ul li a:hover::after{
+  width:100%;
+}
+
+/* ========================= */
+/*   ヘッダー画像             */
+/* ========================= */
+
+.hero-image{
+  background:#2F5D3A;
+  padding:10px 0;
+
+  opacity:0;
+  transform:scale(1.25) translateY(40px);
+  transition:opacity 1.6s ease-out, transform 1.6s ease-out;
+}
+
+.hero-image.show{
+  opacity:1;
+  transform:scale(1) translateY(0);
+}
+
+.hero-image img{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  display:block;
+  margin-top:60px;
+  box-shadow:none;
+}
+
+/* ========================= */
+/*   セクション（おしゃれ）   */
+/* ========================= */
+
+.section{
+  max-width:1000px;
+  margin:0 auto;
+  padding:60px 20px;
+
+  background:#2F5D3A;
+  border-radius:12px;
+
+  opacity:0;
+  transform:translateY(50px) scale(0.98);
+  transition:
+    opacity 1s ease-out,
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+
+.section h2{
+  font-size:1.8rem;
+  color:#F5F5F2;
+  text-align:center;
+  margin-bottom:30px;
+  font-weight:600;
+  letter-spacing:1px;
+}
+
+/* ========================= */
+/*   カード                   */
+/* ========================= */
+
+.card{
+  background:white;
+  border-radius:8px;
+  padding:30px;
+  margin-bottom:30px;
+  border:1px solid #D6D6D2;
+  box-shadow:none;
+  color:#333;
+}
+
+.card h3{
+  color:#1A3523;
+}
+
+/* ========================= */
+/*   活動報告カード          */
+/* ========================= */
+
+.report-card{
+  background:white;
+  border-radius:8px;
+  padding:25px;
+  margin-bottom:35px;
+  border:1px solid #D6D6D2;
+  box-shadow:none;
+  display:flex;
+  gap:25px;
+  justify-content:center;
+}
+
+.report-card img{
+  width:30%;
+  border-radius:6px;
+}
+
+/* ========================= */
+/*   フッター                */
+/* ========================= */
+
+footer{
+  background:#1A3523;
+  color:#F5F5F2;
+  text-align:center;
+  padding:40px;
+  margin-top:50px;
+  font-size:0.9rem;
+  letter-spacing:1px;
+}
+
+footer p{
+  margin:6px 0;
+}
+
+/* スマホ対応 */
+@media (max-width:768px){
+  nav ul{
+    gap:20px;
+  }
+  .hero-image img{
+    height:300px;
+  }
+  .report-card{
+    flex-direction:column;
+  }
+  .report-card img{
+    width:100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ナビゲーション -->
+<nav id="navbar">
+  <ul>
+    <li><a href="#about">サークル紹介</a></li>
+    <li><a href="#activity">活動報告</a></li>
+    <li><a href="#join">入会案内</a></li>
+    <li><a href="#qa">Q＆A</a></li>
+  </ul>
+</nav>
+
+<!-- ヘッダー画像 -->
+<div class="hero-image">
+  <img src="index2.jpg" alt="ヘッダー画像">
+</div>
+
+<!-- サークル紹介 -->
+<section class="section" id="about">
+  <h2>サークル紹介</h2>
+
+  <div class="card">
+    <img src="index1.jpg" style="width:100%; border-radius:6px; margin-bottom:20px;">
+    <h3>目的</h3>
+    <p>
+      便利になった社会の陰で生じた食料の大量廃棄や過疎化などの社会問題を、
+      ビジネスの手法を用いて解決し、社会貢献することを目的としています。
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>活動内容</h3>
+    <p><strong>★地域の課題発見</strong><br>現場で起きている困りごとをヒアリングする。</p>
+    <p><strong>★つながりづくり</strong><br>地域の方々、学生、企業、行政などをつなぐ。</p>
+    <p><strong>★アイデアの形づくり</strong><br>課題解決の企画を作成する。</p>
+  </div>
+
+  <div class="card">
+    <h3>どのような人が参加しているのか</h3>
+    <p>★地域に興味がある方</p>
+    <p>★人との関わりが好きな方</p>
+    <p>★いろいろなことに興味関心を持てる方</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 活動報告 -->
+<section class="section" id="activity">
+  <h2>活動報告</h2>
+
+  <div class="report-card">
+    <img src="photo0419.jpg">
+    <img src="photo0528.jpg">
+    <img src="photo0529.jpg">
+  </div>
+
+  <div class="report-card">
+    <img src="photo0709.jpg">
+    <img src="photo0717.jpg">
+    <img src="photo0722.jpg">
+  </div>
+
+  <div class="report-card">
+    <img src="photo0724.jpg">
+    <img src="photo0727.jpg">
+    <img src="photo0907.jpg">
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 入会案内 -->
+<section class="section" id="join">
+  <h2>入会案内</h2>
+
+  <div class="card">
+    <h3>対象者</h3>
+    <p>・北翔大学の学生（学部・学科不問）<br>・地域活動に関心がある方<br>・協働を大切にできる方<br>・主体的に行動できる方</p>
+  </div>
+
+  <div class="card">
+    <h3>会費</h3>
+    <p>・年会費：1,000円</p>
+  </div>
+
+  <div class="card">
+    <h3>持ち物</h3>
+    <p>・筆記用具</p>
+  </div>
+
+  <div class="card">
+    <h3>見学体験のご案内</h3>
+    <p>
+      見学をご希望の方は、以下へご連絡ください。<br>
+      InstagramのDMでも受け付けています。<br><br>
+      <strong>Instagram：</strong> @hokusho_tiiki_innovation
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Q＆A -->
+<section class="section" id="qa">
+  <h2>Q＆A（よくある質問）</h2>
+
+  <div class="card">
+    <h3>Q1. 見学はいつでも可能ですか？</h3>
+    <p>A. はい、事前連絡をいただければ担当者がご案内します。</p>
+  </div>
+
+  <div class="card">
+    <h3>Q2. 初めてでも参加できますか？</h3>
+    <p>A. もちろん参加できます。活動内容は丁寧に説明しますので安心してください。</p>
+  </div>
+
+  <div class="card">
+    <h3>Q3. 活動頻度はどれくらいですか？</h3>
+    <p>A. 週1回（月曜日）の昼休みです。</p>
+  </div>
+
+  <div class="card">
+    <h3>Q4. 友達と参加しても良いですか？</h3>
+    <p>A. はい、歓迎しています。</p>
+  </div>
+
+  <div class="card">
+    <h3>Q5. 費用はどれくらいかかりますか？</h3>
+    <p>A. 年会費1,000円のみです。</p>
+  </div>
+</section>
+
+<footer>
+  <p>地域イノベーションサークル</p>
+  <p>北海道北翔大学</p>
+  <p>お問い合わせ：circle@example.com</p>
+  <p>© 2026 地域イノベーションサークル</p>
+</footer>
+
+<!-- ========================= -->
+<!--   スクロールアニメJS      -->
+<!-- ========================= -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  /* ヘッダー画像 */
+  const hero = document.querySelector('.hero-image');
+
+  const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        hero.classList.add('show');
+      }
+    });
+  });
+
+  heroObserver.observe(hero);
+
+  /* セクションの浮き上がりアニメーション */
+  const sections = document.querySelectorAll('.section');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  sections.forEach(section => {
+    sectionObserver.observe(section);
+  });
+
+  /* ▼▼ ナビがスクロールで縮む ▼▼ */
+  const navbar = document.getElementById("navbar");
+
+  window.addEventListener("scroll", () => {
+    if(window.scrollY > 50){
+      navbar.classList.add("scrolled");
+    }else{
+      navbar.classList.remove("scrolled");
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>
